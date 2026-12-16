@@ -79,7 +79,7 @@ The architecture distinguishes between fully autonomous containment and response
 
 For Arhitecture png representation, see:
 
-https://github.com/AlinDragoi/azure-cloud-security-automation/blob/main/architecture/License%20Arhitecture.png
+[Arhitecture Photo](https://github.com/AlinDragoi/azure-cloud-security-automation/blob/main/architecture/License%20Arhitecture.png)
 
 For detailed implementation logic, investigation procedures and response actions, see:
 
