@@ -82,7 +82,7 @@ Selected measured results:
 
 The measurements were obtained through direct manual timing and Azure Logic Apps execution history.
 
-## ## Project Materials
+## Project Materials
 
 - **[Security Automation Workflows](documentation/automation-workflows.md)** – Technical explanation of all four implemented playbooks.
 - **[Architecture Documentation and Diagram](architecture/README.md)** – High-level architecture, components and design principles.
