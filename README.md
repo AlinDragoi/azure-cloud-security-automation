@@ -86,7 +86,7 @@ The measurements were obtained through direct manual timing and Azure Logic Apps
 
 - **[Security Automation Workflows](documentation/automation-workflows.md)** – Technical explanation of all four implemented playbooks.
 - **[Architecture Documentation](architecture/README.md)** – High-level architecture, components and design principles.
-- **[Architecture Diagram](architecture/architecture-overview.png)** – Visual representation of the unified SIEM, SOAR and XDR architecture.
+- **[Architecture Diagram](architecture/License%20Arhitecture.png)** – Visual representation of the unified SIEM, SOAR and XDR architecture.
 - **[Bachelor's Thesis Presentation](presentation/bachelors-defense.pptx)** – Academic project presentation.
 - **[Video Demonstration](video-demonstration/README.md)** – Edited video demonstration and accompanying documentation.
 
