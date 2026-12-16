@@ -82,12 +82,13 @@ Selected measured results:
 
 The measurements were obtained through direct manual timing and Azure Logic Apps execution history.
 
-## Project Materials
+## ## Project Materials
 
 - **[Security Automation Workflows](documentation/automation-workflows.md)** – Technical explanation of all four implemented playbooks.
-- **[Architecture Overview](architecture/architecture-overview.png)** – High-level solution architecture.
+- **[Architecture Documentation](architecture/README.md)** – High-level architecture, components and design principles.
+- **[Architecture Diagram](architecture/architecture-overview.png)** – Visual representation of the unified SIEM, SOAR and XDR architecture.
 - **[Bachelor's Thesis Presentation](presentation/bachelors-defense.pptx)** – Academic project presentation.
-- **[Project Demonstration](demo/README.md)** – Video overview and demonstration notes.
+- **[Video Demonstration](video-demonstration/README.md)** – Edited video demonstration and accompanying documentation.
 
 ## Demonstration Scope
 
