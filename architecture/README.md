@@ -6,7 +6,7 @@ The solution follows a unified security architecture built around Microsoft Sent
 
 ## High-Level Architecture
 
-![Azure Cloud Security Automation Architecture](architecture-overview.png)
+![Azure Cloud Security Automation Architecture](License%20Arhitecture.png)
 
 ## Architecture Components
 
