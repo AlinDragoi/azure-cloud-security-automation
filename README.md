@@ -73,12 +73,12 @@ The implemented playbooks were evaluated against manually executed investigation
 
 Selected measured results:
 
-| Security Scenario          | Manual Execution     | Automated Execution |
-
-| SSH Brute-Force Mitigation | 5–8 min              | 26–37 sec           |
-| Phishing Triage            | 7.5–14.5 min         | 2–5 min             |
-| Identity Protection        | 4–6 min              | 25–40 sec           |
-| Endpoint Isolation         | 4–6 min              | 35–50 sec           |
+| Security Scenario | Manual Execution | Automated Execution |
+|:------------------|-----------------:|--------------------:|
+| SSH Brute-Force Mitigation | 5–8 min | 26–37 sec |
+| Phishing Triage | 7.5–14.5 min | 2–5 min |
+| Identity Protection | 4–6 min | 25–40 sec |
+| Endpoint Isolation | 4–6 min | 35–50 sec |
 
 The measurements were obtained through direct manual timing and Azure Logic Apps execution history.
 
