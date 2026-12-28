@@ -131,7 +131,7 @@
 
 <rect x="778" y="946" width="937" height="250" rx="13" class="green"/>
 <text x="807" y="981" class="sub greenText">85–100 · High-confidence phishing</text>
-<text x="807" y="1011" class="small muted">The AI makes the classification decision and sends an API request for the identified email.</text>
+<text x="807" y="1011" class="small muted">The AI makes the classification decision, which triggers an API request for the identified email.</text>
 
 <rect x="807" y="1040" width="236" height="106" rx="10" class="blue"/>
 <text x="925" y="1074" text-anchor="middle" class="sub">API request</text>
