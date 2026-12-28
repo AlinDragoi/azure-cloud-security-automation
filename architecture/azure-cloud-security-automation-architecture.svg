@@ -92,7 +92,7 @@
 <rect x="55" y="660" width="1690" height="54" rx="18" fill="#29264d" stroke="#8f7be0" stroke-width="1.5"/>
 <text x="84" y="696" class="sub purpleText">04 · AI-driven phishing investigation, classification and remediation</text>
 
-<text x="86" y="753" class="small muted" font-weight="700" letter-spacing="1.4">INVESTIGATION & ENRICHMENT</text>
+<text x="86" y="753" class="small muted" font-weight="700" letter-spacing="1.4">INVESTIGATION &amp; ENRICHMENT</text>
 <rect x="84" y="773" width="300" height="106" rx="12" class="purple"/>
 <text x="234" y="808" text-anchor="middle" class="sub">Email analysis</text>
 <text x="234" y="838" text-anchor="middle" class="small">Azure OpenAI</text>
@@ -100,7 +100,7 @@
 
 <path d="M384 826 H416" class="line"/>
 <rect x="426" y="773" width="300" height="106" rx="12" class="purple"/>
-<text x="576" y="808" text-anchor="middle" class="sub">IOC & domain intelligence</text>
+<text x="576" y="808" text-anchor="middle" class="sub">IOC &amp; domain intelligence</text>
 <text x="576" y="838" text-anchor="middle" class="small">VirusTotal · WHOIS</text>
 <text x="576" y="860" text-anchor="middle" class="tiny muted">URLs · domains · IPs · domain lifecycle</text>
 
