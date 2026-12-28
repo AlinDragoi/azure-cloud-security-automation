@@ -214,7 +214,13 @@ The resulting score determines which response path is executed.
 | 50–84 | Requires Analyst Investigation | A Jira ticket is created for the SOC Tier 1 analyst to investigate and classify the case as a true or false positive. |
 | 85–100 | High-Confidence Phishing | The AI decision triggers an API request to initiate ZAP remediation for the identified email. ZAP removes the delivered message from the user's inbox and places it in Microsoft 365 Quarantine; the incident is also escalated to senior SOC analysts through Microsoft Teams. |
 
-### High-Confidence Email Containment Through ZAP\n\nWhen the aggregate score reaches **85–100**, the AI decision triggers an API request for the specific email to initiate the configured Zero-hour Auto Purge (ZAP) response. The email is removed from the user's Inbox and placed in **Microsoft 365 Quarantine**, so the user can no longer access it from the inbox. Authorized administrators can review and manage quarantined messages according to the tenant's quarantine policies.\n\nThe AI makes the classification decision and initiates the API request; Microsoft 365 performs the configured post-delivery containment action. Microsoft documents that ZAP quarantines messages identified as **high-confidence phishing** after delivery. For standard phishing verdicts, the result depends on the configured anti-spam policy action ([Microsoft ZAP documentation](https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge?view=o365-worldwide)).\n\n### SOC Escalation & Analyst Workflow
+### High-Confidence Email Containment Through ZAP
+
+When the aggregate score reaches **85–100**, the AI decision triggers an API request for the specific email to initiate the configured Zero-hour Auto Purge (ZAP) response. The email is removed from the user's Inbox and placed in **Microsoft 365 Quarantine**, so the user can no longer access it from the inbox. Authorized administrators can review and manage quarantined messages according to the tenant's quarantine policies.
+
+The AI makes the classification decision and initiates the API request; Microsoft 365 performs the configured post-delivery containment action. Microsoft documents that ZAP quarantines messages identified as **high-confidence phishing** after delivery. For standard phishing verdicts, the result depends on the configured anti-spam policy action ([Microsoft ZAP documentation](https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge?view=o365-worldwide)).
+
+### SOC Escalation & Analyst Workflow
 
 For medium-confidence incidents, Jira provides the SOC Tier 1 analyst with an investigation and classification workflow.
 
