@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
+<title id="title">Azure Cloud Security Automation — SIEM, SOAR, XDR and API-driven ZAP email remediation</title>
+<desc id="desc">Architecture overview of four security automation playbooks. The phishing workflow uses AI enrichment and a weighted confidence score. At 85 to 100, the AI sends an API request to initiate ZAP remediation for the identified email, moving it from the user's inbox into Microsoft 365 Quarantine and escalating the incident through Teams.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081426"/><stop offset="1" stop-color="#101c30"/></linearGradient>
+  <linearGradient id="bluePanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173553"/><stop offset="1" stop-color="#102842"/></linearGradient>
+  <linearGradient id="greenPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123b3b"/><stop offset="1" stop-color="#102c34"/></linearGradient>
+  <linearGradient id="purplePanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312a56"/><stop offset="1" stop-color="#211f40"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#67c9f5"/></marker>
+  <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5ed5a5"/></marker>
+  <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f3bf69"/></marker>
+  <style>
+    text{font-family:Segoe UI,Arial,sans-serif;fill:#edf5ff}
+    .muted{fill:#a8bdd4}.tiny{font-size:13px}.small{font-size:15px}.body{font-size:18px}.sub{font-size:21px;font-weight:700}.head{font-size:28px;font-weight:750}.title{font-size:34px;font-weight:750}
+    .panel{fill:#101f33;stroke:#284762;stroke-width:2}.source{fill:#122b45;stroke:#3986b2;stroke-width:1.6}.blue{fill:url(#bluePanel);stroke:#49aaf0;stroke-width:2}.green{fill:url(#greenPanel);stroke:#5ed5a5;stroke-width:2}.purple{fill:url(#purplePanel);stroke:#a78bfa;stroke-width:2}.amber{fill:#3b3021;stroke:#f3bf69;stroke-width:2}.neutral{fill:#17283d;stroke:#66809a;stroke-width:1.5}
+    .line{stroke:#67c9f5;stroke-width:3;fill:none;marker-end:url(#arrow)}.lineGreen{stroke:#5ed5a5;stroke-width:3;fill:none;marker-end:url(#arrowGreen)}.lineAmber{stroke:#f3bf69;stroke-width:3;fill:none;marker-end:url(#arrowAmber)}
+    .tag{fill:#1b3d5b;stroke:#3d789f;stroke-width:1}.greenTag{fill:#17443c;stroke:#4aa986;stroke-width:1}.amberTag{fill:#43351f;stroke:#b88c48;stroke-width:1}
+    .blueText{fill:#79d0ff}.greenText{fill:#7ee4b6}.amberText{fill:#f6cb80}.purpleText{fill:#c5b4ff}
+  </style>
+</defs>
+<rect width="1800" height="1320" fill="url(#background)"/>
+<rect x="38" y="28" width="1724" height="104" rx="18" fill="#0d2038" stroke="#2b4d6b" stroke-width="2"/>
+<text x="72" y="72" class="title">Azure Cloud Security Automation</text>
+<text x="74" y="105" class="small muted">Microsoft Sentinel · Azure Logic Apps · Microsoft Defender · AI-assisted investigation · API-driven response</text>
+<text x="1718" y="78" text-anchor="end" class="small muted">BACHELOR'S THESIS</text>
+
+<!-- Core platform flow -->
+<text x="55" y="165" class="small blueText" font-weight="700" letter-spacing="2">SECURITY SIGNALS → DETECTION → ORCHESTRATION</text>
+<rect x="55" y="184" width="430" height="142" rx="14" class="panel"/>
+<text x="82" y="218" class="sub">Security signal sources</text>
+<rect x="82" y="239" width="174" height="32" rx="8" class="tag"/><text x="169" y="260" text-anchor="middle" class="small">Defender for Endpoint</text>
+<rect x="270" y="239" width="184" height="32" rx="8" class="tag"/><text x="362" y="260" text-anchor="middle" class="small">Entra ID sign-ins</text>
+<rect x="82" y="281" width="174" height="28" rx="8" class="tag"/><text x="169" y="300" text-anchor="middle" class="small">Microsoft 365 email</text>
+<rect x="270" y="281" width="184" height="28" rx="8" class="tag"/><text x="362" y="300" text-anchor="middle" class="small">SSH / infrastructure logs</text>
+
+<path d="M485 255 H555" class="line"/>
+<rect x="565" y="184" width="420" height="142" rx="14" class="blue"/>
+<text x="595" y="220" class="sub">Microsoft Sentinel</text>
+<text x="595" y="253" class="body">SIEM · KQL analytics · incidents</text>
+<text x="595" y="285" class="small muted">Correlates security telemetry and starts response workflows</text>
+
+<path d="M985 255 H1055" class="line"/>
+<rect x="1065" y="184" width="680" height="142" rx="14" class="green"/>
+<text x="1095" y="220" class="sub">Azure Logic Apps</text>
+<text x="1095" y="253" class="body">SOAR orchestration · API integrations · conditional workflows</text>
+<text x="1095" y="285" class="small muted">Coordinates investigation, enrichment, response and analyst decisions</text>
+
+<!-- Playbook cards -->
+<text x="55" y="374" class="small blueText" font-weight="700" letter-spacing="2">FOUR SECURITY AUTOMATION PLAYBOOKS</text>
+
+<!-- Playbook 1 -->
+<rect x="55" y="395" width="535" height="230" rx="16" class="panel"/>
+<rect x="55" y="395" width="535" height="48" rx="16" fill="#153553"/>
+<text x="82" y="427" class="sub">01 · SSH brute-force protection</text>
+<text x="83" y="478" class="body">Repeated authentication failures</text>
+<path d="M300 485 V506" class="line"/>
+<rect x="82" y="512" width="480" height="42" rx="9" class="neutral"/>
+<text x="322" y="539" text-anchor="middle" class="small">Check whether a successful login occurred</text>
+<path d="M322 554 V570 M322 570 H195 V584 M322 570 H452 V584" class="line"/>
+<rect x="82" y="584" width="224" height="27" rx="7" class="tag"/>
+<text x="194" y="603" text-anchor="middle" class="tiny">Terminate active session if found</text>
+<rect x="328" y="584" width="234" height="27" rx="7" class="tag"/>
+<text x="445" y="603" text-anchor="middle" class="tiny">Block source IP through Azure NSG</text>
+
+<!-- Playbook 2 -->
+<rect x="632" y="395" width="535" height="230" rx="16" class="panel"/>
+<rect x="632" y="395" width="535" height="48" rx="16" fill="#153553"/>
+<text x="659" y="427" class="sub">02 · Identity protection · HITL</text>
+<text x="660" y="478" class="body">Geo · IP reputation · VPN · VirusTotal · WHOIS</text>
+<path d="M900 485 V506" class="line"/>
+<rect x="659" y="512" width="480" height="42" rx="9" class="neutral"/>
+<text x="899" y="539" text-anchor="middle" class="small">Outlook adaptive card presents analyst choices</text>
+<path d="M899 554 V570" class="line"/>
+<rect x="659" y="576" width="480" height="35" rx="8" class="tag"/>
+<text x="899" y="599" text-anchor="middle" class="small">Microsoft Graph API · Ignore / Block Account / Reset Password</text>
+
+<!-- Playbook 3 -->
+<rect x="1209" y="395" width="536" height="230" rx="16" class="panel"/>
+<rect x="1209" y="395" width="536" height="48" rx="16" fill="#153553"/>
+<text x="1236" y="427" class="sub">03 · Endpoint isolation</text>
+<text x="1237" y="478" class="body">Qualifying Microsoft Defender for Endpoint alert</text>
+<path d="M1477 485 V506" class="line"/>
+<rect x="1236" y="512" width="482" height="42" rx="9" class="neutral"/>
+<text x="1477" y="539" text-anchor="middle" class="small">Defender integration isolates the endpoint</text>
+<path d="M1477 554 V570" class="line"/>
+<rect x="1236" y="576" width="482" height="35" rx="8" class="tag"/>
+<text x="1477" y="599" text-anchor="middle" class="small">Teams HITL · Maintain isolation / Unblock and recover</text>
+
+<!-- Playbook 4 full-width -->
+<rect x="55" y="660" width="1690" height="600" rx="18" class="panel"/>
+<rect x="55" y="660" width="1690" height="54" rx="18" fill="#29264d" stroke="#8f7be0" stroke-width="1.5"/>
+<text x="84" y="696" class="sub purpleText">04 · AI-driven phishing investigation, classification and remediation</text>
+
+<text x="86" y="753" class="small muted" font-weight="700" letter-spacing="1.4">INVESTIGATION & ENRICHMENT</text>
+<rect x="84" y="773" width="300" height="106" rx="12" class="purple"/>
+<text x="234" y="808" text-anchor="middle" class="sub">Email analysis</text>
+<text x="234" y="838" text-anchor="middle" class="small">Azure OpenAI</text>
+<text x="234" y="860" text-anchor="middle" class="tiny muted">Sender · headers · body · SPF/DKIM/DMARC</text>
+
+<path d="M384 826 H416" class="line"/>
+<rect x="426" y="773" width="300" height="106" rx="12" class="purple"/>
+<text x="576" y="808" text-anchor="middle" class="sub">IOC & domain intelligence</text>
+<text x="576" y="838" text-anchor="middle" class="small">VirusTotal · WHOIS</text>
+<text x="576" y="860" text-anchor="middle" class="tiny muted">URLs · domains · IPs · domain lifecycle</text>
+
+<path d="M726 826 H758" class="line"/>
+<rect x="768" y="773" width="300" height="106" rx="12" class="purple"/>
+<text x="918" y="808" text-anchor="middle" class="sub">Attachment analysis</text>
+<text x="918" y="838" text-anchor="middle" class="small">Hybrid Analysis sandbox</text>
+<text x="918" y="860" text-anchor="middle" class="tiny muted">Runs when the email includes attachments</text>
+
+<path d="M1068 826 H1100" class="line"/>
+<rect x="1110" y="773" width="575" height="106" rx="12" class="blue"/>
+<text x="1397" y="808" text-anchor="middle" class="sub">Weighted confidence decision</text>
+<text x="1397" y="838" text-anchor="middle" class="small">Combines the three investigation stages</text>
+<text x="1397" y="860" text-anchor="middle" class="tiny muted">IOC reputation and attachment findings receive greater weight</text>
+
+<text x="86" y="924" class="small muted" font-weight="700" letter-spacing="1.4">AUTOMATED RESPONSE BY AGGREGATE SCORE</text>
+<rect x="84" y="946" width="300" height="190" rx="13" class="green"/>
+<text x="111" y="982" class="sub greenText">0–49 · Benign</text>
+<text x="111" y="1020" class="body">No escalation</text>
+<text x="111" y="1051" class="small muted">The email follows the benign</text>
+<text x="111" y="1073" class="small muted">path; no phishing response is raised.</text>
+
+<rect x="405" y="946" width="350" height="190" rx="13" class="amber"/>
+<text x="432" y="982" class="sub amberText">50–84 · Analyst review</text>
+<text x="432" y="1020" class="body">Create Jira ticket</text>
+<text x="432" y="1051" class="small muted">SOC Tier 1 investigates and</text>
+<text x="432" y="1073" class="small muted">classifies true / false positive.</text>
+
+<rect x="778" y="946" width="937" height="250" rx="13" class="green"/>
+<text x="807" y="981" class="sub greenText">85–100 · High-confidence phishing</text>
+<text x="807" y="1011" class="small muted">The AI makes the classification decision and sends an API request for the identified email.</text>
+
+<rect x="807" y="1040" width="236" height="106" rx="10" class="blue"/>
+<text x="925" y="1074" text-anchor="middle" class="sub">API request</text>
+<text x="925" y="1102" text-anchor="middle" class="small">Initiates the configured</text>
+<text x="925" y="1123" text-anchor="middle" class="small">ZAP response</text>
+
+<path d="M1043 1093 H1070" class="lineGreen"/>
+<rect x="1080" y="1040" width="220" height="106" rx="10" class="blue"/>
+<text x="1190" y="1074" text-anchor="middle" class="sub">ZAP</text>
+<text x="1190" y="1102" text-anchor="middle" class="small">Zero-hour Auto Purge</text>
+<text x="1190" y="1123" text-anchor="middle" class="tiny muted">Post-delivery response</text>
+
+<path d="M1300 1093 H1327" class="lineGreen"/>
+<rect x="1337" y="1040" width="345" height="106" rx="10" class="green"/>
+<text x="1509" y="1074" text-anchor="middle" class="sub greenText">Microsoft 365 Quarantine</text>
+<text x="1509" y="1102" text-anchor="middle" class="small">Email removed from Inbox</text>
+<text x="1509" y="1123" text-anchor="middle" class="tiny muted">No longer accessible from the user's inbox</text>
+
+<path d="M1509 1146 V1172" class="lineAmber"/>
+<rect x="1337" y="1178" width="345" height="46" rx="9" class="amber"/>
+<text x="1509" y="1207" text-anchor="middle" class="small amberText">Microsoft Teams · Senior SOC escalation</text>
+
+<text x="84" y="1236" class="tiny muted">The AI's confidence score selects the response path; the API request targets the identified message. ZAP performs the configured post-delivery email containment.</text>
+
+<text x="55" y="1292" class="tiny muted">Architecture overview · controlled academic implementation · workflow decisions and response actions are orchestrated through Azure Logic Apps</text>
+</svg>
