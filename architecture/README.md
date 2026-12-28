@@ -2,11 +2,11 @@
 
 This directory documents the high-level architecture of the Azure Cloud Security Automation project.
 
-The solution follows a unified security architecture built around Microsoft Sentinel (SIEM), Azure Logic Apps (SOAR) and Microsoft Defender for Endpoint (XDR), integrating cloud identity, threat intelligence, AI-assisted investigation and automated incident response.
+The solution follows a unified security architecture built around Microsoft Sentinel (SIEM), Azure Logic Apps (SOAR), Microsoft Defender for Endpoint and Microsoft Defender for Office 365 (XDR and email security), integrating cloud identity, threat intelligence, AI-assisted investigation and automated incident response.
 
 ## High-Level Architecture
 
-![Azure Cloud Security Automation Architecture](License%20Arhitecture.png)
+![Azure Cloud Security Automation Architecture](azure-cloud-security-automation-architecture.svg)
 
 ## Architecture Components
 
@@ -57,6 +57,7 @@ Depending on the incident type, actions include:
 - **Network Containment:** Source IP blocking through Azure Network Security Groups.
 - **Identity Remediation:** Account blocking, password reset and related identity response actions through Microsoft Graph API.
 - **Endpoint Containment:** Device isolation and recovery through Microsoft Defender for Endpoint.
+- **Email Containment:** For high-confidence phishing, the AI sends an API request to initiate the configured ZAP response for the identified message. ZAP removes the delivered email from the user's Inbox and places it in Microsoft 365 Quarantine. See [Microsoft's ZAP documentation](https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge?view=o365-worldwide).
 - **Incident Escalation:** SOC notification and investigation workflows through Microsoft Teams, Outlook and Jira.
 
 ### 5. Human-in-the-Loop & Analyst Interaction
