@@ -212,7 +212,7 @@ The resulting score determines which response path is executed.
 |:----------------|:---------------|:-----------------|
 | 0–49 | Low confidence / Benign | Classified as benign; no further escalation through the phishing response path. |
 | 50–84 | Requires Analyst Investigation | A Jira ticket is created for the SOC Tier 1 analyst to investigate and classify the case as a true or false positive. |
-| 85–100 | High-Confidence Phishing | The incident is automatically escalated and reported to the senior SOC analyst group through Microsoft Teams. |
+| 85–100 | High-Confidence Phishing | The incident is automatically escalated and reported to the senior SOC analyst group through Microsoft Teams & Zero-hour auto purge (ZAP) quarentines the phishing email. |
 
 ### SOC Escalation & Analyst Workflow
 
