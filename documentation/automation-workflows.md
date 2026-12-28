@@ -212,7 +212,7 @@ The resulting score determines which response path is executed.
 |:----------------|:---------------|:-----------------|
 | 0–49 | Low confidence / Benign | Classified as benign; no further escalation through the phishing response path. |
 | 50–84 | Requires Analyst Investigation | A Jira ticket is created for the SOC Tier 1 analyst to investigate and classify the case as a true or false positive. |
-| 85–100 | High-Confidence Phishing | The incident is automatically escalated and reported to the senior SOC analyst group through Microsoft Teams. Separately, Microsoft Defender for Office 365 Zero-hour Auto Purge (ZAP) automatically quarantines delivered messages that it independently identifies as high-confidence phishing. |
+| 85–100 | High-Confidence Phishing |The AI sends an API request to trigger Zero-hour Auto Purge (ZAP), which removes the identified phishing email from the user's inbox, preventing the user from accessing it through their inbox. The incident is also escalated to the SOC team through Microsoft Teams. |
 
 ### SOC Escalation & Analyst Workflow
 
