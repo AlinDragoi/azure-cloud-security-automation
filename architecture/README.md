@@ -2,7 +2,7 @@
 
 This directory documents the high-level architecture of the Azure Cloud Security Automation project.
 
-The solution follows a unified security architecture built around Microsoft Sentinel (SIEM), Azure Logic Apps (SOAR), Microsoft Defender for Endpoint and Microsoft Defender for Office 365 (XDR and email security), integrating cloud identity, threat intelligence, AI-assisted investigation and automated incident response.
+The solution follows a unified security architecture built around Microsoft Sentinel (SIEM), Azure Logic Apps (SOAR) and Microsoft Defender XDR, including Microsoft Defender for Endpoint and Microsoft Defender for Office 365 for endpoint and email protection. It integrates cloud identity, threat intelligence, AI-assisted investigation and automated incident response.
 
 ## High-Level Architecture
 
