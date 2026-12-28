@@ -45,7 +45,7 @@ Integrates Microsoft Defender for Endpoint to automatically isolate endpoints fo
 
 Combines AI-based email analysis, IOC reputation checks, domain intelligence, domain lifecycle metadata and dynamic attachment analysis through Hybrid Analysis.
 
-A weighted confidence-based decision engine routes benign cases without escalation, sends medium-confidence cases to a SOC Tier 1 analyst through Jira, and handles high-confidence phishing through an AI-initiated API request that triggers ZAP remediation for the identified email. ZAP removes the delivered message from the user's inbox and places it in Microsoft 365 Quarantine, while the incident is escalated to senior SOC analysts through Microsoft Teams.
+A weighted confidence-based decision engine routes benign cases without escalation, sends medium-confidence cases to a SOC Tier 1 analyst through Jira, and handles high-confidence phishing when the AI decision triggers an API request to initiate ZAP remediation for the identified email. ZAP removes the delivered message from the user's inbox and places it in Microsoft 365 Quarantine, while the incident is escalated to senior SOC analysts through Microsoft Teams.
 
 **Response model:** AI-Assisted Investigation + API-Driven ZAP Email Remediation + Confidence-Based Escalation.
 
