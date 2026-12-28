@@ -64,7 +64,8 @@ A weighted confidence-based decision engine routes benign cases without escalati
 | AI | Azure OpenAI |
 | Incident Management | Jira |
 | Analyst Collaboration | Microsoft Teams, Outlook |
-| Email Security & Remediation | Microsoft Defender for Office 365 · Zero-hour Auto Purge (ZAP) |\n| API Integration | Microsoft Graph API, Defender API, API-driven email remediation |
+| Email Security & Remediation | Microsoft Defender for Office 365 · Zero-hour Auto Purge (ZAP) |
+| API Integration | Microsoft Graph API, Defender API, API-driven email remediation |
 | Network Security | Azure Network Security Groups |
 
 ## Performance Evaluation
